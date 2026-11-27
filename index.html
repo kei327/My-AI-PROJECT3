@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b151d"><title>MY AI PROJECT | Research Lab</title>
+<style>
+:root{--bg:#0b151d;--panel:#13232d;--panel2:#0e1c24;--line:#29434f;--text:#e8f1f3;--muted:#9bb0b8;--cyan:#68d8d1;--green:#91d7a7;--gold:#f0c779;--red:#f28d8d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#21404a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Noto Sans JP",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:18px 14px 55px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:5px 2px 17px}.kicker{font-size:10px;letter-spacing:.18em;color:var(--cyan);font-weight:900}.brand{font-size:clamp(22px,4vw,31px);font-weight:950;letter-spacing:.04em}.sub,.muted,.small{color:var(--muted)}.sub{font-size:12px}.small{font-size:11px}.status{font-size:11px;border:1px solid #47756f;color:var(--green);border-radius:99px;padding:6px 10px;white-space:nowrap}
+nav{display:flex;gap:7px;overflow:auto;padding:13px 0 2px}nav button{flex:0 0 auto;background:#172a34;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font:inherit;font-size:13px;cursor:pointer}nav button.active{background:#21434a;border-color:#579e99;color:#eaffff}
+.panel{background:linear-gradient(145deg,var(--panel),#101e27);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 10px 28px #0002}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:13px;margin-top:13px}.grid.equal{grid-template-columns:1fr 1fr}.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}.level{font-size:39px;line-height:1.15;font-weight:950;color:var(--cyan)}h2{font-size:15px;margin:0 0 13px}h3{font-size:13px;margin:0 0 9px}.bar{height:9px;background:#263b45;border-radius:20px;overflow:hidden;margin:8px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:20px;transition:width .25s}.ring{width:82px;height:82px;border:6px solid #29444e;border-top-color:var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-weight:900}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px}.stat b{display:block;font-size:20px}.stat span{font-size:10px;color:var(--muted)}
+.subject-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.subject-card{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:11px}.subject-top{display:flex;justify-content:space-between;gap:8px}.subject-name{font-weight:800}.subject-xp{font-size:10px;color:var(--muted)}.subject-card .bar{margin:7px 0 4px}
+form{display:grid;gap:10px}label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}input,select,textarea{width:100%;background:#0a171e;color:var(--text);border:1px solid #35515d;border-radius:9px;padding:10px;font:inherit;font-size:14px}textarea{min-height:68px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #68d8d155;border-color:var(--cyan)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.btn{border:0;border-radius:9px;background:var(--cyan);color:#092027;font-weight:900;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer}.btn.secondary{background:#263d48;color:var(--text);border:1px solid #3b5965}.btn.danger{background:#44282c;color:#ffc4c4;border:1px solid #704047}.btn.tiny{padding:5px 8px;font-size:11px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.list{display:grid;gap:8px}.item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}.item-main{min-width:0}.item-title{font-weight:750;overflow-wrap:anywhere}.item-meta{font-size:11px;color:var(--muted)}.item-actions{display:flex;gap:5px;flex:0 0 auto}.pill{display:inline-block;border:1px solid #3c6870;color:var(--cyan);border-radius:99px;padding:2px 7px;font-size:10px}.empty{padding:18px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:10px}
+.week-bars{display:grid;gap:9px}.week-row{display:grid;grid-template-columns:65px 1fr 45px;align-items:center;gap:8px;font-size:11px}.week-track{height:10px;background:#263b45;border-radius:20px;overflow:hidden}.week-track span{display:block;height:100%;background:var(--cyan);border-radius:20px}.mission{display:flex;align-items:flex-start;gap:9px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}.mission input{width:17px;height:17px;margin:3px 0 0;accent-color:var(--cyan)}.mission.done{opacity:.55}.mission.done .item-title{text-decoration:line-through}.tree{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.node{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}.node strong{display:block;font-size:11px}.node span{font-size:10px;color:var(--muted)}.node.active{border-color:#579e99;box-shadow:inset 0 0 0 1px #579e9944}
+.subject-manage{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.subject-manage:last-child{border:0}.notice{background:#172b34;border:1px solid #34535d;border-radius:10px;padding:10px;color:var(--muted);font-size:11px}
+footer{text-align:center;color:var(--muted);font-size:10px;margin-top:20px}
+@media(max-width:720px){.grid,.grid.equal{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr auto}}
+@media(max-width:420px){.subject-grid{grid-template-columns:1fr}.row2,.row3{grid-template-columns:1fr}.tree{grid-template-columns:repeat(2,1fr)}.wrap{padding-left:10px;padding-right:10px}}
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MY AI PROJECT">
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.error("SW registration failed:", err));
+  });
+}
+</script>
+</head>
+<body><div class="wrap">
+<header class="top"><div><div class="kicker">PERSONAL AI DEVELOPMENT PROGRAM</div><div class="brand">MY AI PROJECT</div><div class="sub">RESEARCH LAB / 学習・研究統合管理システム</div></div><div class="status">● SYSTEM ONLINE</div></header>
+<nav>
+<button class="active" data-view="dashboard">▦ ダッシュボード</button><button data-view="record">＋ 学習記録</button><button data-view="plan">☑ 計画・ミッション</button><button data-view="analysis">◫ 分析</button><button data-view="settings">⚙ 設定</button>
+</nav>
+
+<section class="view active" id="dashboard">
+<div class="panel">
+ <div class="hero"><div><div class="kicker">CURRENT RESEARCH RANK</div><div class="level" id="level">LEVEL 01</div><b id="rank">AI研究見習い</b><div class="small" id="xptext">0 / 100 XP</div><div class="bar"><div class="fill" id="xpbar"></div></div><div class="small">学習時間 XP ＋ 理解度 XP でレベルアップ</div></div><div class="ring" id="percent">0%</div></div>
+ <div class="stats"><div class="stat"><b id="hours">0.0h</b><span>累計学習時間</span></div><div class="stat"><b id="totalxp">0</b><span>総研究 XP</span></div><div class="stat"><b id="records">0</b><span>学習記録数</span></div><div class="stat"><b id="weekhours">0.0h</b><span>今週の学習時間</span></div></div>
+</div>
+<div class="grid">
+ <section class="panel"><h2>▣ SUBJECT STATUS / 教科別ステータス</h2><div class="subject-grid" id="subjectCards"></div></section>
+ <section class="panel"><h2>⌘ FINAL MISSION / 最終目標</h2><div style="font-size:20px;font-weight:900;color:var(--cyan)">PERSONAL AI DEVICE</div><p class="muted" style="font-size:12px">自分のAIを搭載した、インターネット接続対応の小型端末を開発する。</p><div class="tree"><div class="node active"><strong>01 基礎学力</strong><span>数学・英語・理科</span></div><div class="node"><strong>02 開発技術</strong><span>Python・アルゴリズム</span></div><div class="node"><strong>03 AI理論</strong><span>機械学習・LLM</span></div><div class="node"><strong>04 AI構築</strong><span>モデル・機能実装</span></div><div class="node"><strong>05 端末設計</strong><span>通信・ハードウェア</span></div><div class="node"><strong>06 完成</strong><span>統合・動作確認</span></div></div></section>
+</div>
+<div class="grid equal"><section class="panel"><h2>◷ THIS WEEK / 今週の学習</h2><div class="week-bars" id="weekBars"></div></section><section class="panel"><h2>▤ RECENT LOG / 最近の記録</h2><div class="list" id="recent"></div></section></div>
+</section>
+
+<section class="view" id="record">
+<div class="grid equal">
+<section class="panel"><h2>＋ LOG STUDY / 学習を記録</h2><form id="logForm">
+<div><label>教科・分野</label><select id="logSubject"></select></div>
+<div><label>取り組んだ内容</label><input id="logTask" maxlength="100" placeholder="例：二次関数の最大・最小、英文解釈" required></div>
+<div class="row2"><div><label>学習日</label><input id="logDate" type="date" required></div><div><label>学習時間（分）</label><input id="logMinutes" type="number" min="1" max="1440" value="30" required></div></div>
+<div class="row2"><div><label>理解度</label><select id="logMastery"><option value="1">1：まだ難しい</option><option value="2">2：少し分かった</option><option value="3" selected>3：基本は理解</option><option value="4">4：自力で解ける</option><option value="5">5：人に説明できる</option></select></div><div><label>結果・メモ（任意）</label><input id="logNote" maxlength="100" placeholder="例：正答率8割、要復習"></div></div>
+<div class="notice">XP目安：学習10分ごとに5 XP ＋ 理解度に応じて5〜25 XP。理解度は正直に自己評価しよう。</div><button class="btn">研究記録を追加</button></form></section>
+<section class="panel"><h2>▤ ALL LOGS / 記録一覧</h2><div class="row2"><div><label>教科で絞り込み</label><select id="filterSubject"><option value="all">すべて</option></select></div><div><label>検索</label><input id="searchLog" placeholder="内容を検索"></div></div><div class="list" id="allLogs" style="margin-top:10px"></div></section>
+</div>
+</section>
+
+<section class="view" id="plan">
+<div class="grid equal">
+<section class="panel"><h2>＋ STUDY PLAN / 学習予定を追加</h2><form id="planForm">
+<div><label>やること</label><input id="planTitle" maxlength="100" placeholder="例：英単語50語、物理の波を復習" required></div>
+<div class="row2"><div><label>教科</label><select id="planSubject"></select></div><div><label>予定日</label><input id="planDate" type="date" required></div></div>
+<div><label>目安時間（分）</label><input id="planMinutes" type="number" min="1" max="1440" value="30"></div><button class="btn">予定を追加</button></form></section>
+<section class="panel"><h2>☑ DAILY MISSIONS / 毎日のミッション</h2><div class="list" id="missions"></div><form id="missionForm" style="margin-top:10px"><div><label>ミッションを追加</label><input id="missionTitle" maxlength="70" placeholder="例：古文単語を20個確認"></div><button class="btn secondary">ミッション追加</button></form><div class="small" id="missionCount" style="margin-top:8px"></div></section>
+</div>
+<section class="panel" style="margin-top:13px"><h2>▣ SCHEDULE / 学習予定一覧</h2><div class="row2"><div><label>表示</label><select id="planFilter"><option value="all">すべて</option><option value="open">未完了</option><option value="done">完了</option></select></div><div><label>日付</label><select id="planSort"><option value="asc">日付が近い順</option><option value="desc">新しい順</option></select></div></div><div class="list" id="plans" style="margin-top:10px"></div></section>
+</section>
+
+<section class="view" id="analysis">
+<div class="grid equal"><section class="panel"><h2>◫ SUBJECT ANALYSIS / 教科別学習時間</h2><div class="week-bars" id="subjectHours"></div></section><section class="panel"><h2>◎ WEEKLY SUMMARY / 今週のまとめ</h2><div class="stats"><div class="stat"><b id="aHours">0h</b><span>学習時間</span></div><div class="stat"><b id="aCount">0</b><span>記録数</span></div><div class="stat"><b id="aAvg">-</b><span>平均理解度</span></div><div class="stat"><b id="aDays">0</b><span>学習した日数</span></div></div><p class="small">今週は月曜日から今日までの記録を集計しています。</p></section></div>
+<section class="panel" style="margin-top:13px"><h2>◷ LAST 7 DAYS / 直近7日間の学習時間</h2><div class="week-bars" id="dailyBars"></div></section>
+</section>
+
+<section class="view" id="settings">
+<div class="grid equal">
+<section class="panel"><h2>⚙ SUBJECT MANAGER / 教科の管理</h2><p class="small">教科を追加・変更できます。既存の記録は削除されません。</p><div id="subjectManager"></div><form id="subjectForm" style="margin-top:12px"><div class="row2"><div><label>新しい教科名</label><input id="newSubject" maxlength="20" placeholder="例：生物"></div><div><label>アイコン（任意）</label><input id="newIcon" maxlength="3" placeholder="＋"></div></div><button class="btn">教科を追加</button></form></section>
+<section class="panel"><h2>⇧ DATA MANAGEMENT / データ管理</h2><p class="small">バックアップを定期的に保存してね。別の端末やブラウザに移すときにも使えます。</p><div class="actions"><button class="btn" id="export">バックアップを書き出す</button><label class="btn secondary" style="cursor:pointer">バックアップを読み込む<input type="file" id="importFile" accept=".json,application/json" hidden></label></div><div class="notice" style="margin-top:12px">データはこのブラウザの端末内に保存されます。ブラウザのデータ削除や端末変更で消える場合があるため、バックアップを取ってください。</div><button class="btn danger" id="reset" style="margin-top:14px">すべてのデータを削除</button></section>
+</div>
+</section>
+<footer>MY AI PROJECT · RESEARCH LAB · 自分のペースで、昨日より一歩前へ。</footer>
+</div>
+<script>
+const KEY='my-ai-project-v2';
+const defaultSubjects=[
+{id:'japanese',name:'国語',icon:'文'},{id:'math',name:'数学',icon:'∑'},{id:'english',name:'英語',icon:'A'},{id:'physics',name:'物理',icon:'⚛'},{id:'chemistry',name:'化学',icon:'⚗'},{id:'geography',name:'地理',icon:'地'},{id:'public',name:'公共',icon:'◎'},{id:'information',name:'情報',icon:'⌘'},{id:'programming',name:'プログラミング',icon:'</>'},{id:'other',name:'その他',icon:'＋'}];
+const today=()=>new Date().toLocaleDateString('sv-SE');
+const blank=()=>({subjects:defaultSubjects,logs:[],plans:[],missions:[{id:'m1',title:'今日の学習を振り返る',done:false}],missionDate:today()});
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY));if(!data){const old=JSON.parse(localStorage.getItem('my-ai-project-v1'));data=blank();if(old){data.logs=(old.logs||[]).map((l,i)=>({...l,id:'old'+i,date:l.date&&l.date.includes('/')?today():l.date||today(),note:''}));data.missions=blank().missions}}}catch(e){data=blank()}
+data.subjects=data.subjects||defaultSubjects;data.logs=data.logs||[];data.plans=data.plans||[];data.missions=data.missions||[];if(data.missionDate!==today()){data.missions=data.missions.map(m=>({...m,done:false}));data.missionDate=today()}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function subject(id){return data.subjects.find(s=>s.id===id)||{name:'削除済み教科',icon:'?' }}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function weekStart(d=new Date()){let x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
+function dateObj(s){return new Date((s||today())+'T12:00:00')}
+function isThisWeek(s){return dateObj(s)>=weekStart()&&dateObj(s)<=new Date()}
+function xpTotal(){return data.logs.reduce((a,l)=>a+(Number(l.xp)||0),0)}
+function levelInfo(x){let lv=1;while(x>=100+(lv-1)*20){x-=100+(lv-1)*20;lv++}return{lv,remain:x,next:100+(lv-1)*20}}
+function fillSelect(id,includeAll=false){let el=document.getElementById(id);if(!el)return;let prev=el.value;el.innerHTML=(includeAll?'<option value="all">すべて</option>':'')+data.subjects.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');if([...el.options].some(o=>o.value===prev))el.value=prev}
+function subjectSelects(){['logSubject','planSubject','filterSubject'].forEach(id=>fillSelect(id,id==='filterSubject'))}
+function itemActions(type,id){return `<div class="item-actions"><button class="btn tiny secondary" data-action="delete-${type}" data-id="${esc(id)}">削除</button></div>`}
+function renderDashboard(){
+ let total=xpTotal(),li=levelInfo(total),mins=data.logs.reduce((a,l)=>a+(+l.minutes||0),0),week=data.logs.filter(l=>isThisWeek(l.date)),wmin=week.reduce((a,l)=>a+(+l.minutes||0),0);
+ document.getElementById('level').textContent='LEVEL '+String(li.lv).padStart(2,'0');document.getElementById('rank').textContent=li.lv<3?'AI研究見習い':li.lv<6?'基礎技術研究員':li.lv<10?'AI開発研究員':'AIシステム設計者';
+ document.getElementById('xptext').textContent=`${li.remain} / ${li.next} XP`;document.getElementById('xpbar').style.width=li.remain/li.next*100+'%';document.getElementById('percent').textContent=Math.floor(li.remain/li.next*100)+'%';
+ document.getElementById('hours').textContent=(mins/60).toFixed(1)+'h';document.getElementById('totalxp').textContent=total;document.getElementById('records').textContent=data.logs.length;document.getElementById('weekhours').textContent=(wmin/60).toFixed(1)+'h';
+ document.getElementById('subjectCards').innerHTML=data.subjects.map(s=>{let ls=data.logs.filter(l=>l.subject===s.id),xp=ls.reduce((a,l)=>a+(+l.xp||0),0),h=ls.reduce((a,l)=>a+(+l.minutes||0),0),lv=Math.floor(xp/60)+1,p=xp%60;return `<div class="subject-card"><div class="subject-top"><span class="subject-name">${esc(s.icon)} ${esc(s.name)}</span><span class="subject-xp">Lv.${lv}</span></div><div class="bar"><div class="fill" style="width:${p/60*100}%"></div></div><div class="subject-xp">${h>=60?(h/60).toFixed(1)+'時間':h+'分'} · ${xp} XP</div></div>`}).join('');
+ const days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=d.toLocaleDateString('sv-SE'),m=data.logs.filter(l=>l.date===key).reduce((a,l)=>a+(+l.minutes||0),0);days.push({label:['日','月','火','水','木','金','土'][d.getDay()],m})}
+ let max=Math.max(60,...days.map(x=>x.m));document.getElementById('weekBars').innerHTML=days.map(x=>`<div class="week-row"><span>${x.label}</span><div class="week-track"><span style="width:${x.m/max*100}%"></span></div><b>${x.m}分</b></div>`).join('');
+ document.getElementById('recent').innerHTML=data.logs.length?data.logs.slice().reverse().slice(0,5).map(l=>`<div class="item"><div class="item-main"><div class="item-title">${esc(l.task)}</div><div class="item-meta">${esc(subject(l.subject).name)} · ${esc(l.date)} · ${l.minutes}分</div></div><span class="pill">+${l.xp} XP</span></div>`).join(''):'<div class="empty">学習記録はまだありません。</div>';
+}
+function renderLogs(){let f=document.getElementById('filterSubject').value,q=document.getElementById('searchLog').value.toLowerCase();let arr=data.logs.filter(l=>(f==='all'||l.subject===f)&&(`${l.task} ${l.note||''}`).toLowerCase().includes(q)).slice().reverse();document.getElementById('allLogs').innerHTML=arr.length?arr.map(l=>`<div class="item"><div class="item-main"><div class="item-title">${esc(l.task)}</div><div class="item-meta">${esc(subject(l.subject).name)} · ${esc(l.date)} · ${l.minutes}分 · 理解度${l.mastery}/5 ${l.note?'· '+esc(l.note):''}</div><span class="pill">+${l.xp} XP</span></div>${itemActions('log',l.id)}</div>`).join(''):'<div class="empty">該当する記録がありません。</div>'}
+function renderPlans(){let f=document.getElementById('planFilter').value,sort=document.getElementById('planSort').value;let arr=data.plans.filter(p=>f==='all'||(f==='done'?p.done:!p.done)).sort((a,b)=>sort==='asc'?a.date.localeCompare(b.date):b.date.localeCompare(a.date));document.getElementById('plans').innerHTML=arr.length?arr.map(p=>`<div class="item"><div class="item-main"><div class="item-title">${esc(p.title)} ${p.done?'<span class="pill">完了</span>':''}</div><div class="item-meta">${esc(p.date)} · ${esc(subject(p.subject).name)} · 目安 ${p.minutes}分</div><div class="actions"><button class="btn tiny ${p.done?'secondary':''}" data-action="toggle-plan" data-id="${p.id}">${p.done?'未完了に戻す':'完了にする'}</button></div></div>${itemActions('plan',p.id)}</div>`).join(''):'<div class="empty">予定はありません。やることを追加してみよう。</div>'}
+function renderMissions(){document.getElementById('missions').innerHTML=data.missions.map(m=>`<label class="mission ${m.done?'done':''}"><input type="checkbox" data-mission="${m.id}" ${m.done?'checked':''}><span class="item-main"><span class="item-title">${esc(m.title)}</span></span>${itemActions('mission',m.id)}</label>`).join('')||'<div class="empty">ミッションを追加しよう。</div>';let n=data.missions.filter(m=>m.done).length;document.getElementById('missionCount').textContent=`${n} / ${data.missions.length} 完了`;}
+function renderAnalysis(){let week=data.logs.filter(l=>isThisWeek(l.date)),minutes=week.reduce((a,l)=>a+(+l.minutes||0),0),avg=week.length?(week.reduce((a,l)=>a+(+l.mastery||0),0)/week.length).toFixed(1):'-',days=new Set(week.map(l=>l.date)).size;document.getElementById('aHours').textContent=(minutes/60).toFixed(1)+'h';document.getElementById('aCount').textContent=week.length;document.getElementById('aAvg').textContent=avg;document.getElementById('aDays').textContent=days;
+ let by=data.subjects.map(s=>({name:s.name,m:data.logs.filter(l=>l.subject===s.id&&isThisWeek(l.date)).reduce((a,l)=>a+(+l.minutes||0),0)}));let max=Math.max(30,...by.map(x=>x.m));document.getElementById('subjectHours').innerHTML=by.map(x=>`<div class="week-row"><span>${esc(x.name)}</span><div class="week-track"><span style="width:${x.m/max*100}%"></span></div><b>${x.m}分</b></div>`).join('');
+ let ds=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=d.toLocaleDateString('sv-SE'),m=data.logs.filter(l=>l.date===k).reduce((a,l)=>a+(+l.minutes||0),0);ds.push({label:(d.getMonth()+1)+'/'+d.getDate(),m})}let mx=Math.max(30,...ds.map(x=>x.m));document.getElementById('dailyBars').innerHTML=ds.map(x=>`<div class="week-row"><span>${x.label}</span><div class="week-track"><span style="width:${x.m/mx*100}%"></span></div><b>${x.m}分</b></div>`).join('')}
+function renderSubjects(){document.getElementById('subjectManager').innerHTML=data.subjects.map(s=>`<div class="subject-manage"><span>${esc(s.icon)} <b>${esc(s.name)}</b></span><button class="btn tiny danger" data-action="delete-subject" data-id="${s.id}">削除</button></div>`).join('')}
+function render(){if(data.missionDate!==today()){data.missions=data.missions.map(m=>({...m,done:false}));data.missionDate=today()}subjectSelects();renderDashboard();renderLogs();renderPlans();renderMissions();renderAnalysis();renderSubjects();save()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.view));}));
+document.getElementById('logDate').value=today();document.getElementById('planDate').value=today();
+document.getElementById('logForm').addEventListener('submit',e=>{e.preventDefault();let mins=+logMinutes.value,mastery=+logMastery.value;let xp=Math.floor(mins/10)*5+mastery*5;data.logs.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),subject:logSubject.value,task:logTask.value.trim(),date:logDate.value,minutes:mins,mastery,note:logNote.value.trim(),xp});logTask.value='';logNote.value='';logMinutes.value=30;render();alert('研究記録を追加したよ！ +'+xp+' XP')});
+document.getElementById('planForm').addEventListener('submit',e=>{e.preventDefault();data.plans.push({id:String(Date.now()),title:planTitle.value.trim(),subject:planSubject.value,date:planDate.value,minutes:+planMinutes.value||30,done:false});planTitle.value='';render()});
+document.getElementById('missionForm').addEventListener('submit',e=>{e.preventDefault();let t=missionTitle.value.trim();if(!t)return;data.missions.push({id:String(Date.now()),title:t,done:false});missionTitle.value='';render()});
+document.getElementById('subjectForm').addEventListener('submit',e=>{e.preventDefault();let name=newSubject.value.trim();if(!name)return;if(data.subjects.some(s=>s.name.toLowerCase()===name.toLowerCase())){alert('その教科はすでに登録されています');return}let id='custom_'+Date.now();data.subjects.push({id,name,icon:newIcon.value.trim()||'＋'});newSubject.value='';newIcon.value='';render()});
+document.getElementById('filterSubject').addEventListener('change',renderLogs);document.getElementById('searchLog').addEventListener('input',renderLogs);['planFilter','planSort'].forEach(id=>document.getElementById(id).addEventListener('change',renderPlans));
+document.addEventListener('change',e=>{if(e.target.matches('[data-mission]')){let m=data.missions.find(x=>x.id===e.target.dataset.mission);if(m)m.done=e.target.checked;renderMissions();save()}});
+document.addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(!b)return;let id=b.dataset.id,a=b.dataset.action;if(a==='toggle-plan'){let p=data.plans.find(x=>x.id===id);if(p)p.done=!p.done}else if(a==='delete-log'){if(!confirm('この学習記録を削除する？'))return;data.logs=data.logs.filter(x=>x.id!==id)}else if(a==='delete-plan'){data.plans=data.plans.filter(x=>x.id!==id)}else if(a==='delete-mission'){data.missions=data.missions.filter(x=>x.id!==id)}else if(a==='delete-subject'){if(!confirm('教科を削除する？過去の学習記録は残るよ。'))return;data.subjects=data.subjects.filter(x=>x.id!==id)}render()});
+document.getElementById('export').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-ai-project-backup.json';a.click();URL.revokeObjectURL(url)});
+document.getElementById('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.subjects)||!Array.isArray(x.logs)||!Array.isArray(x.plans))throw Error();if(!confirm('現在のデータをバックアップ内容で置き換える？'))return;data=x;data.missions=data.missions||[];render();alert('バックアップを読み込んだよ')}catch(err){alert('ファイルを読み込めませんでした。MY AI PROJECTのバックアップか確認してね')}e.target.value=''});
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('すべての学習記録・予定・設定を削除します。この操作は取り消せません。先にバックアップを取った？')){data=blank();render()}});
+render();
+</script></body></html>
